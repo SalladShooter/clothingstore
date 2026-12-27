@@ -1,0 +1,57 @@
+:root {
+  --color: #1a1a1a;
+  --background: #fafafa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  color: var(--color);
+  background: var(--background);
+}
+
+/* Nav Bar */
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+  z-index: 10000;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 1em;
+  background: yellow;
+  align-items: center;
+}
+
+.nav h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  height: 100%;
+}
+
+.nav ul {
+  display: flex;
+  gap: 1rem;
+  margin-top: auto;
+  margin-bottom: auto;
+  font-size: 1rem;
+  list-style: none;
+}
+
+.nav li a {
+  color: var(--color);
+  text-decoration: yellow wavy underline;
+  text-decoration-thickness: 0.05rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.nav li a:hover {
+  text-decoration: var(--color) wavy underline;
+  text-decoration-thickness: 0.05rem;
+}
