@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Clothing Store</title>
     <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
 </head>
 <body>
     <!--Header-->
@@ -12,12 +13,29 @@
         <h1><a href="#home">Clothing Store</a></h1>
         <nav>
             <ul>
-                <li><a href="#products">Products</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="#cart">Cart</a></li>
+                <li><a href="#products"><span class="material-symbols-outlined">apparel</span>Products</a></li>
+                <li><a href="#about"><span class="material-symbols-outlined">info</span> About</a></li>
+                <li><a href="#contact"><span class="material-symbols-outlined">call</span> Contact</a></li>
+                <li><a href="#cart"><span class="material-symbols-outlined">shopping_bag</span> Cart</a></li>
             </ul>
         </nav>
     </header>
+    <!--Hero-->  
+    <section class="hero" id="home">
+        <img class="hero-img" src="/images/flyfishing.jpg" alt="Fly Fishing">
+        <div class="hero-content">
+            <h2>Clothing Store</h2>
+            <p>Shop shopity shop shop shop, shopity shop shopity shop.</p>
+            <a href="#products" class="btn">Shop Now <span class="material-symbols-outlined">north_east</span></a>
+        </div>
+    </section>
+    <!--Products-->
+    <section class="products" id="products">
+        <h2>Our Products</h2>
+        <div class="product-grid">
+            <!-- Product items will be added here -->
+        </div>
+    </section>
+    <script src="scripts.js"></script>
 </body>
 </html>

@@ -1,17 +1,36 @@
 :root {
   --color: #1a1a1a;
   --background: #fafafa;
+  --primary: #6f82ff;
+  --accent: #ffaf6f;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --font: 'Arial', sans-serif;
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
+  overflow-x: hidden;
   color: var(--color);
   background: var(--background);
+  font-family: var(--font)
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' , 'opsz' 20;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
 }
 
 /* Nav Bar */
@@ -24,9 +43,12 @@ body {
   position: fixed;
   top: 0;
   width: 100%;
-  padding: 1em;
-  background: yellow;
+  padding: 1.25rem;
+  background: transparent;
+  backdrop-filter: blur(0.5em);
+  box-shadow: 0 0 1rem var(--shadow);
   align-items: center;
+  color: var(--background);
 }
 
 .nav h1 {
@@ -36,8 +58,13 @@ body {
 }
 
 .nav h1 a {
-  color: var(--color);
+  color: var(--background);
   text-decoration: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.nav h1 a:hover {
+  color: var(--accent);
 }
 
 .nav ul {
@@ -50,13 +77,169 @@ body {
 }
 
 .nav li a {
-  color: var(--color);
-  text-decoration: yellow wavy underline;
-  text-decoration-thickness: 0.05rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--background);
+  text-decoration: none;
+  width: auto;
+  position: relative;
   transition: all 0.2s ease-in-out;
 }
 
 .nav li a:hover {
-  text-decoration: var(--color) wavy underline;
-  text-decoration-thickness: 0.05rem;
+  color: var(--accent);
+}
+
+.nav li a::after {
+  content: '';
+  display: block;
+  position: absolute;
+  bottom: -0.25rem;
+  left: 0;
+  width: 100%;
+  height: 0.1rem;
+  transform: scaleX(0);
+  transform-origin: center;
+  background: var(--accent);
+  transition: all 0.2s ease-in-out;
+}
+
+.nav li a:hover::after {
+  transform: scaleX(1);
+}
+
+/* Hero Section */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  height: 110vh;
+  width: 100%;
+  gap: 2rem;
+  color: var(--background);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  transform: translateY(0);
+  will-change: transform;
+}
+
+.hero-img {
+  position: absolute;
+  top: -25%;
+  left: 0;
+  width: 100%;
+  height: 150%;
+  object-fit: cover;
+  z-index: -1;
+  will-change: transform;
+}
+
+.hero h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.hero p {
+  font-size: 1rem;
+  text-align: center;
+}
+
+.hero .btn {
+  height: 3rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  padding: 0.75rem 1.25rem;
+  color: var(--background);
+  background: transparent;
+  backdrop-filter: blur(0.5em);
+  text-decoration: none;
+  border-radius: 100rem;
+  border: 0.1rem solid var(--accent);
+  transition: all 0.4s ease-in-out;
+}
+
+.hero .btn span {
+  width: 0;
+  height: 0;
+  opacity: 0;
+  background: var(--background);
+  color: var(--accent);
+  transform: rotate(90deg) scaleX(0);
+  transition: all 0.2s ease-in-out;
+}
+
+.hero .btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  z-index: -1;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.4s ease-in-out;
+}
+
+.hero .btn:hover::before {
+  clip-path: inset(0 0 0 0);
+}
+
+.hero .btn:hover {
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  border: 0.1rem solid var(--accent);
+}
+
+.hero .btn:hover span {
+  width: auto;
+  height: auto;
+  opacity: 100%;
+  padding: 0.25rem;
+  border-radius: 100rem;
+  overflow: hidden;
+  transform: rotate(0deg) scaleX(1);
+}
+
+/* Products Section */
+
+.products {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  background: var(--accent);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.products::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 150%;
+  transform: translateX(-25%);
+  box-shadow: 0 -3rem 1.75rem var(--shadow);
 }
